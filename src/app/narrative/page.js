@@ -7,3 +7,5 @@ const Narrative = () => {
         </>
     )
 }
+
+export default Narrative;

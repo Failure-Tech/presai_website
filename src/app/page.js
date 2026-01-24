@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Link as ScrollLink } from "react-scroll";
 import NextLink from "next/link";
-import { Copy, Check, ChevronDown, List, Clock, FileText, ArrowRight, Link as LinkIcon, Shield, Activity, Lock } from "lucide-react";
+import { Copy, Check, ChevronDown, List, Clock, FileText, ArrowRight, Link as LinkIcon, Shield, Activity, Lock, Eye, Cpu } from "lucide-react";
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -68,12 +68,12 @@ export default function Home() {
             <span className="font-bold text-xl tracking-tight">Juro<span className="text-status-pending">.</span></span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-xs font-mono font-medium uppercase tracking-wider text-text-secondary">
-            <ScrollLink to="why" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">Why Juro</ScrollLink>
-            <ScrollLink to="about" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">About</ScrollLink>
-            <ScrollLink to="demo" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">Features</ScrollLink>
+            <ScrollLink to="why" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">The Problem</ScrollLink>
+            <ScrollLink to="about" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">Team</ScrollLink>
+            <ScrollLink to="demo" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">Capabilities</ScrollLink>
             <NextLink href="/demo" className="hover:text-white cursor-pointer transition-colors text-status-pending">Video Demo</NextLink>
             <NextLink href="/narrative" className="hover:text-white cursor-pointer transition-colors">Narrative</NextLink>
-            <ScrollLink to="faq" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">FAQ</ScrollLink>
+            <ScrollLink to="faq" smooth={true} duration={500} className="hover:text-white cursor-pointer transition-colors">Field Manual</ScrollLink>
           </div>
           <ScrollLink to="waitlist" smooth={true} duration={500}>
             <Button variant="secondary" className="px-4 py-2 text-xs h-9">Get Access</Button>
@@ -91,7 +91,7 @@ export default function Home() {
             className="mb-8"
           >
             <span className="inline-block py-1 px-3 rounded-full border border-status-pending/20 bg-status-pending/10 text-status-pending text-xs font-mono uppercase tracking-widest">
-              Next Gen Reporting System
+              Civil Documentation Infrastructure
             </span>
           </motion.div>
           <motion.h1
@@ -109,7 +109,7 @@ export default function Home() {
             transition={{ delay: 0.2 }}
             className="text-xl md:text-2xl text-text-secondary max-w-2xl mx-auto mb-12 font-light"
           >
-            The advanced AI-powered reporting suite designed for modern law enforcement. Automated. Accurate. Secure.
+            Multimodal evidence ingestion for modern law enforcement. Automated. Accurate. Accountable.
           </motion.p>
 
           <motion.div
@@ -118,24 +118,18 @@ export default function Home() {
             transition={{ delay: 0.3 }}
             className="relative w-full max-w-7xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center"
           >
-            {/* Left Image - Faded */}
+            {/* Carousel Images - Same as before but sharp borders */}
             <div className="hidden md:block relative aspect-video grayscale opacity-30 transform scale-90 border border-white/10">
               <Image src="/landing-side-1.png" alt="Patrol Car" fill className="object-cover" />
               <div className="absolute inset-0 bg-primary/40 mix-blend-multiply" />
             </div>
-
-            {/* Center Image - Main */}
             <div className="relative aspect-video border border-border-neutral border-t-status-pending bg-secondary shadow-2xl shadow-status-pending/10 z-10 group overflow-hidden">
               <Image src="/landing-main.png" alt="Juro Dashboard" fill className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              {/* HUD Overlay Elements */}
               <div className="absolute top-4 left-4 flex gap-2">
-                <div className="h-1 w-1 bg-red-500 rounded-full animate-pulse" />
-                <div className="h-1 w-1 bg-white/50 rounded-full" />
+                <div className="h-1 w-1 bg-status-pending rounded-full animate-pulse" />
                 <div className="h-1 w-1 bg-white/50 rounded-full" />
               </div>
             </div>
-
-            {/* Right Image - Faded */}
             <div className="hidden md:block relative aspect-video grayscale opacity-30 transform scale-90 border border-white/10">
               <Image src="/landing-side-2.png" alt="Command Center" fill className="object-cover" />
               <div className="absolute inset-0 bg-primary/40 mix-blend-multiply" />
@@ -158,34 +152,34 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Why Section - Sharp Stats */}
+      {/* Why Section - The Core Problem */}
       <Section id="why" className="border-t border-border-neutral/30 bg-secondary/10">
         <div className="container mx-auto px-4">
           <SectionHeader
             label="The Bottleneck"
-            title="Paperwork is the Enemy of Patrol"
-            description="Legacy RMS systems are disjointed, slow, and prone to error. They effectively desk officers for 20% of their shift."
+            title="The Administrative Drag"
+            description="Documentation requirements have grown in volume and complexity faster than the systems designed to support them."
           />
 
           <div className="grid md:grid-cols-2 gap-16 mb-24">
             <div className="space-y-6">
               <div className="relative aspect-[4/3] border border-border-neutral/50 grayscale opacity-80 hover:opacity-100 transition-opacity">
                 <Image src="/problem-old.png" alt="Manual Reporting" fill className="object-cover" />
-                <div className="absolute bottom-4 left-4 px-3 py-1 bg-red-900/80 text-white text-xs font-mono uppercase">Status: Overloaded</div>
+                <div className="absolute bottom-4 left-4 px-3 py-1 bg-red-900/80 text-white text-xs font-mono uppercase">Loss: $25k/Officer/Yr</div>
               </div>
-              <h3 className="text-2xl font-bold text-white">Legacy Burial</h3>
+              <h3 className="text-2xl font-bold text-white">40% of Shift Time</h3>
               <p className="text-text-secondary leading-relaxed border-l border-border-neutral pl-6">
-                "We have officers spending 2 hours at the station for every arrest. It's unsustainable."
+                Officers spend 30–40% of their shift reviewing footage and drafting reports. That's field time allocated to documentation instead of active response.
               </p>
             </div>
             <div className="space-y-6">
               <div className="relative aspect-[4/3] border border-status-pending/30 shadow-lg shadow-status-pending/5">
                 <Image src="/problem-new.png" alt="Smart Reporting" fill className="object-cover" />
-                <div className="absolute bottom-4 left-4 px-3 py-1 bg-status-pending text-primary text-xs font-mono font-bold uppercase">Status: Optimized</div>
+                <div className="absolute bottom-4 left-4 px-3 py-1 bg-status-pending text-primary text-xs font-mono font-bold uppercase">Restored Capacity</div>
               </div>
-              <h3 className="text-2xl font-bold text-white">Streamlined Action</h3>
+              <h3 className="text-2xl font-bold text-white">Infrastructure, Not Bypass</h3>
               <p className="text-text-secondary leading-relaxed border-l border-status-pending pl-6">
-                Juro handles the admin work in the field. Verification, ID scanning, and auto-population happens instantly.
+                JURO does not skip requirements. It organizes the information already present in video and audio streams into a reviewable workflow.
               </p>
             </div>
           </div>
@@ -193,15 +187,15 @@ export default function Home() {
           {/* Comparison Data Grid */}
           <div className="max-w-5xl mx-auto border border-border-neutral bg-secondary/40 backdrop-blur-sm">
             <div className="grid grid-cols-3 border-b border-border-neutral p-4 bg-tertiary/80">
-              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-text-secondary">Metric</div>
-              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-text-secondary text-right pr-8">Legacy RMS</div>
-              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-status-pending text-right pr-8">Juro OS</div>
+              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-text-secondary">Infrastructure</div>
+              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-text-secondary text-right pr-8">Fragmented</div>
+              <div className="col-span-1 font-mono text-xs uppercase tracking-widest text-status-pending text-right pr-8">Unified (JURO)</div>
             </div>
             {[
-              { feature: "Time to File", old: "45-60 min", new: "2-5 min" },
-              { feature: "Error Rate", old: "~12%", new: "< 0.1%" },
-              { feature: "Mobile Uptime", old: "VPN Dependent", new: "100% Native" },
-              { feature: "Evidence Sync", old: "Manual Upload", new: "Auto-Link" },
+              { feature: "Evidence Ingestion", old: "Manual Review", new: "Multimodal Stream" },
+              { feature: "Transcription", old: "Third-Party / Disconnected", new: "Time-Aligned (Whisper)" },
+              { feature: "Object Detection", old: "N/A", new: "YOLOv5x6 + Tracking" },
+              { feature: "Chain of Custody", old: "High Risk", new: "Cryptographic Hash" },
             ].map((row, i) => (
               <div key={i} className="grid grid-cols-3 p-6 border-b border-border-neutral/50 items-center hover:bg-white/[0.02] transition-colors group">
                 <div className="col-span-1 font-bold text-white group-hover:text-status-pending transition-colors">{row.feature}</div>
@@ -213,20 +207,20 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* About Us - Sharp Cards */}
+      {/* About Us */}
       <Section id="about" className="">
         <div className="container mx-auto px-4">
           <SectionHeader
             label="Personnel"
-            title="Built by the Badge"
-            description="Technology built in a vacuum fails in the field. Our team is forged from law enforcement veterans and top-tier engineers."
+            title="Forged in the Field"
+            description="Our team combines deep technical expertise with real-world law enforcement insights."
           />
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: "Alex Chen", role: "CEO", bg: "AI Research", img: "/team-1.png", desc: "Building the intelligence layer." },
-              { name: "Sarah Miller", role: "CTO", bg: "Cybersec", img: "/team-2.png", desc: "Fortifying the infrastructure." },
-              { name: "David Kim", role: "Product", bg: "Detective (Ret.)", img: "/team-3.png", desc: "Translating protocol to code." },
+              { name: "Alex Chen", role: "CEO", bg: "AI Research", img: "/team-1.png", desc: "Leading the vision for smarter policing technology." },
+              { name: "Sarah Miller", role: "CTO", bg: "Cybersec", img: "/team-2.png", desc: "Building the secure infrastructure departments rely on." },
+              { name: "David Kim", role: "Product", bg: "Detective (Ret.)", img: "/team-3.png", desc: "Ensuring our tools solve actual problems for officers." },
             ].map((member, i) => (
               <div key={i} className="group relative bg-secondary/20 border border-border-neutral p-8 hover:border-status-pending/50 transition-all duration-300">
                 <div className="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-status-pending transition-colors" />
@@ -242,13 +236,13 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Features - Technical Layout */}
+      {/* Features - Technical Capabilities */}
       <Section id="demo" className="bg-secondary/10 border-y border-border-neutral">
         <div className="container mx-auto px-4">
           <SectionHeader
-            label="Capabilities"
-            title="Mission Critical Tools"
-            description="A suite of utilities designed to handle the unpredictable nature of police work."
+            label="System Modules"
+            title="Multimodal Synthesis"
+            description="A modular processing pipeline that converts raw incident evidence into a unified record."
           />
 
           <div className="grid md:grid-cols-2 gap-24 mb-32 items-center">
@@ -256,21 +250,21 @@ export default function Home() {
               <Image src="/feature-1.png" alt="Voice to Text" fill className="object-cover opacity-80" />
               {/* Tech Overlay */}
               <div className="absolute inset-0 border-[0.5px] border-white/10 m-4" />
-              <div className="absolute bottom-6 left-6 text-2xl font-mono font-bold text-white">AUDIO_ANALYSIS</div>
+              <div className="absolute bottom-6 left-6 text-2xl font-mono font-bold text-white">VISUAL_LAYER</div>
             </div>
             <div className="order-1 md:order-2">
               <div className="mb-6 flex items-center gap-4">
                 <div className="p-3 bg-status-pending/10 border border-status-pending/20 rounded-sm">
-                  <Activity className="w-6 h-6 text-status-pending" />
+                  <Eye className="w-6 h-6 text-status-pending" />
                 </div>
                 <div className="h-px flex-1 bg-border-neutral" />
               </div>
-              <h3 className="text-3xl font-bold text-white mb-4">Instant Voice-to-Text</h3>
+              <h3 className="text-3xl font-bold text-white mb-4">Object Detection</h3>
               <p className="text-lg text-text-secondary leading-relaxed mb-8">
-                Dictate reports directly into the app with 99% accuracy. Neural networks trained specifically on penal codes and police terminology.
+                Custom pipeline (YOLOv5x6 + SmolVLM2) identifies hands, vehicles, and text. Objects are tracked with bounding boxes anchored to frame timestamps.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                {["Noise Cancellation", "Multi-Speaker ID", "Auto-Punctuation", "Legal Review"].map((item, i) => (
+                {["OCR Overlay", "License Plate Rec", "Hand Tracking", "Thermal Mapping"].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-text-primary font-mono bg-secondary/50 p-2 border border-border-neutral/30">
                     <div className="w-1.5 h-1.5 bg-status-pending rounded-full" /> {item}
                   </div>
@@ -283,16 +277,16 @@ export default function Home() {
             <div>
               <div className="mb-6 flex items-center gap-4">
                 <div className="p-3 bg-status-draft/10 border border-status-draft/20 rounded-sm">
-                  <LinkIcon className="w-6 h-6 text-status-draft" />
+                  <Cpu className="w-6 h-6 text-status-draft" />
                 </div>
                 <div className="h-px flex-1 bg-border-neutral" />
               </div>
-              <h3 className="text-3xl font-bold text-white mb-4">Smart Auto-Fill</h3>
+              <h3 className="text-3xl font-bold text-white mb-4">Reasoning Engine</h3>
               <p className="text-lg text-text-secondary leading-relaxed mb-8">
-                Juro fuses data from CAD, RMS, and ID scanners to populate forms instantly. It predicts the context and suggests the narrative structure.
+                Gemini 3 Pro powered interface allows Constrained Reasoning. Officers can query the incident record while maintaining full editorial control.
               </p>
               <div className="grid grid-cols-2 gap-4">
-                {["CAD Link", "ID Scan", "History", "Prediction"].map((item, i) => (
+                {["Summarization", "Clarification", "Navigational Query", "Human Verification"].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 text-sm text-text-primary font-mono bg-secondary/50 p-2 border border-border-neutral/30">
                     <div className="w-1.5 h-1.5 bg-status-draft rounded-full" /> {item}
                   </div>
@@ -300,9 +294,9 @@ export default function Home() {
               </div>
             </div>
             <div className="relative aspect-video border border-border-neutral bg-black shadow-2xl">
-              <Image src="/feature-2.png" alt="Smart Auto Fill" fill className="object-cover opacity-80" />
+              <Image src="/feature-2.png" alt="Reasoning" fill className="object-cover opacity-80" />
               <div className="absolute inset-0 border-[0.5px] border-white/10 m-4" />
-              <div className="absolute bottom-6 left-6 text-2xl font-mono font-bold text-white">DATA_FUSION</div>
+              <div className="absolute bottom-6 left-6 text-2xl font-mono font-bold text-white">REASONING_LAYER</div>
             </div>
           </div>
         </div>
@@ -311,14 +305,14 @@ export default function Home() {
       {/* FAQ */}
       <Section id="faq">
         <div className="container mx-auto px-4 max-w-4xl">
-          <SectionHeader title="Field Manual" description="Standard operating procedures and common queries." centered={false} />
+          <SectionHeader title="Field Manual" description="Operating procedures and responsible use." centered={false} />
 
           <div className="grid md:grid-cols-2 gap-4">
             {[
-              { q: "CJIS Compliance", a: "Fully compliant architecture. Data is encrypted at rest (AES-256) and in transit (TLS 1.3)." },
-              { q: "RMS Integration", a: "Native connectors for Axon, Motorola, Hexagon, and 15+ other legacy systems." },
-              { q: "Training Time", a: "Zero-day deployment. The UI is designed to mimic consumer apps, requiring <15min training." },
-              { q: "Device Support", a: "Universal build. Runs on iOS, Android, and Windows MDC terminals natively." },
+              { q: "Does the AI make decisions?", a: "No. Juro does not make enforcement decisions. It requires explicit human review and confirmation for all outputs." },
+              { q: "Is my data used for training?", a: "Never. Uploaded footage is prohibited from being used for external model training or resale." },
+              { q: "How is evidence secured?", a: "Unique cryptographic hashing at upload creates a verifiable fingerprint. Original files are immutable." },
+              { q: "Who controls disclosure?", a: "The agency. All data remains restricted by default and is only disclosed through authorized, privacy-first processes." },
             ].map((item, i) => (
               <div key={i} className="bg-secondary/10 p-8 border border-border-neutral hover:border-text-secondary/50 transition-colors group">
                 <h4 className="font-bold text-lg text-white mb-3 group-hover:text-status-pending transition-colors">{item.q}</h4>
@@ -334,10 +328,10 @@ export default function Home() {
         <div className="absolute inset-0 bg-secondary/20" />
         <div className="container mx-auto px-4 z-10 text-center max-w-3xl">
           <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter text-white">
-            Secure Your Sector
+            Restore Operational Capacity
           </h2>
           <p className="text-xl text-text-secondary mb-12">
-            Join the network of forward-thinking departments modernizing their stack with Juro.
+            Join the network of departments treating documentation as civil infrastructure.
           </p>
 
           <form className="max-w-lg mx-auto relative mb-12 flex gap-0">

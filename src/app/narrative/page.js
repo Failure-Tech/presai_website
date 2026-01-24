@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Target, Award, Users, Globe } from "lucide-react";
+import { ArrowLeft, Target, Award, Users, Globe, Lock, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function NarrativePage() {
@@ -37,12 +37,11 @@ export default function NarrativePage() {
                 >
                     <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-border-neutral/50 pb-6 mb-8">
                         <div>
-                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">MISSION DOSSIER</h1>
-                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-draft">Origin // Purpose // Vision</p>
+                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">THE NARRATIVE</h1>
+                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-draft">Problem // Solution // Ethics</p>
                         </div>
                         <div className="hidden md:flex gap-4">
-                            <span className="px-3 py-1 border border-border-neutral text-xs font-mono text-text-secondary uppercase">Est. 2024</span>
-                            <span className="px-3 py-1 border border-border-neutral text-xs font-mono text-text-secondary uppercase">San Francisco, CA</span>
+                            <span className="px-3 py-1 border border-border-neutral text-xs font-mono text-text-secondary uppercase">240M+ Incidents/Yr</span>
                         </div>
                     </div>
                 </motion.div>
@@ -73,81 +72,81 @@ export default function NarrativePage() {
                     ></iframe>
                 </motion.div>
 
-                {/* Info Grid - "Sharp" Boxes (Distinct Layout) */}
+                {/* Info Grid - Updated with Docs Content */}
                 <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-4 gap-6">
 
-                    {/* Tall Box - The "Why" */}
+                    {/* Tall Box - The Scale */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="md:col-span-1 bg-secondary/20 border border-border-neutral p-6 flex flex-col hover:bg-secondary/30 transition-colors">
                         <div className="mb-auto">
-                            <Target className="w-8 h-8 text-status-draft mb-6" />
-                            <h3 className="text-lg font-bold text-white mb-2">The Catalyst</h3>
+                            <AlertTriangle className="w-8 h-8 text-status-draft mb-6" />
+                            <h3 className="text-lg font-bold text-white mb-2">The Scale</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">
-                                We rode 40+ shifts with patrol units across 3 states. The consensus was clear: "I spend more time looking at my screen than the street."
+                                240 million 911 calls annually. Every incident generates mandatory documentation. This volume has outpaced the administrative infrastructure designed to support it.
                             </p>
                         </div>
                         <div className="mt-8 pt-4 border-t border-border-neutral/30">
-                            <div className="text-xs font-mono text-text-meta uppercase tracking-wider">Field Research</div>
-                            <div className="text-xl font-bold text-white">400+ Hours</div>
+                            <div className="text-xs font-mono text-text-meta uppercase tracking-wider">Shift Allocation</div>
+                            <div className="text-xl font-bold text-white">30–40% Admin</div>
                         </div>
                     </motion.div>
 
-                    {/* Wide Box - The Solution */}
+                    {/* Wide Box - The Economic Cost */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="md:col-span-2 bg-secondary/20 border border-border-neutral p-8 hover:border-status-draft/30 transition-colors">
                         <div className="flex items-start justify-between mb-6">
-                            <h3 className="text-2xl font-bold text-white">Engineering for Impact</h3>
-                            <Award className="w-6 h-6 text-status-draft" />
+                            <h3 className="text-2xl font-bold text-white">The Cost of Fragmentation</h3>
+                            <Target className="w-6 h-6 text-status-draft" />
                         </div>
                         <div className="space-y-6">
                             <p className="text-text-secondary leading-relaxed border-l-2 border-status-draft pl-4">
-                                "We didn't want to build just another RMS. We wanted to build a co-pilot."
+                                In the Southeast alone, ~$25,000 of field time per officer/year is diverted to paperwork. With 173,870 officers, the capacity loss is staggering.
                             </p>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="p-4 bg-tertiary/50 border border-border-neutral">
-                                    <h4 className="font-bold text-white mb-1">User First</h4>
-                                    <p className="text-xs text-text-secondary">Designed by officers, for officers. Zero training overhead.</p>
+                                    <h4 className="font-bold text-white mb-1">Infrastructure</h4>
+                                    <p className="text-xs text-text-secondary">We treat documentation as civil infrastructure. Not a bypass, but a robust pipeline.</p>
                                 </div>
                                 <div className="p-4 bg-tertiary/50 border border-border-neutral">
-                                    <h4 className="font-bold text-white mb-1">Speed First</h4>
-                                    <p className="text-xs text-text-secondary">Every interaction is measured in milliseconds.</p>
+                                    <h4 className="font-bold text-white mb-1">Restoring Capacity</h4>
+                                    <p className="text-xs text-text-secondary">Our goal is to organize present information so officers can return to the field.</p>
                                 </div>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* Tall Box - The Team */}
+                    {/* Tall Box - Responsible AI */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="md:col-span-1 bg-secondary/20 border border-border-neutral p-6 flex flex-col hover:bg-secondary/30 transition-colors">
                         <div className="mb-auto">
-                            <Users className="w-8 h-8 text-status-draft mb-6" />
-                            <h3 className="text-lg font-bold text-white mb-2">The Unit</h3>
+                            <Lock className="w-8 h-8 text-status-draft mb-6" />
+                            <h3 className="text-lg font-bold text-white mb-2">Guardrails</h3>
                             <p className="text-sm text-text-secondary leading-relaxed">
-                                A joint task force of ex-law enforcement and Silicon Valley engineers.
+                                Data is restricted by default. Agency-controlled environments. No secondary data usage.
                             </p>
                         </div>
                         <div className="mt-8 pt-4 border-t border-border-neutral/30">
-                            <div className="text-xs font-mono text-text-meta uppercase tracking-wider">Current H.Q.</div>
-                            <div className="text-xl font-bold text-white">SOMA, SF</div>
+                            <div className="text-xs font-mono text-text-meta uppercase tracking-wider">Model Training</div>
+                            <div className="text-xl font-bold text-white">PROHIBITED</div>
                         </div>
                     </motion.div>
 
-                    {/* Full Width - Vision */}
+                    {/* Full Width - Why Juro */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="md:col-span-4 bg-gradient-to-r from-primary to-secondary border border-border-neutral p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-text-secondary transition-colors">
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-status-draft/10 rounded-full flex items-center justify-center border border-status-draft/20">
                                 <Globe className="w-6 h-6 text-status-draft" />
                             </div>
                             <div>
-                                <h3 className="text-lg font-bold text-white">Vision 2030</h3>
-                                <p className="text-sm text-text-secondary">Replacing legacy paper trails with intelligent data streams nationwide.</p>
+                                <h3 className="text-lg font-bold text-white">Infrastructure for Accountability</h3>
+                                <p className="text-sm text-text-secondary">Multimodal evidence ingestion for transparency and speed. </p>
                             </div>
                         </div>
                         <div className="flex gap-8 text-center px-8 border-l border-border-neutral/30">
                             <div>
-                                <div className="text-2xl font-bold text-white">50</div>
-                                <div className="text-xs font-mono text-text-meta uppercase">States</div>
+                                <div className="text-sm text-white font-bold">Privacy First</div>
+                                <div className="text-xs text-text-meta">Disclosure Model</div>
                             </div>
                             <div>
-                                <div className="text-2xl font-bold text-white">18k</div>
-                                <div className="text-xs font-mono text-text-meta uppercase">Departments</div>
+                                <div className="text-sm text-white font-bold">Verifiable</div>
+                                <div className="text-xs text-text-meta">Audit Trail</div>
                             </div>
                         </div>
                     </motion.div>

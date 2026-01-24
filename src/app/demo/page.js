@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Cpu, Shield, Zap, Database, CheckCircle } from "lucide-react";
+import { ArrowLeft, Cpu, Shield, Zap, Database, CheckCircle, Eye, Activity } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function DemoPage() {
@@ -37,11 +37,11 @@ export default function DemoPage() {
                 >
                     <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-border-neutral/50 pb-6 mb-8">
                         <div>
-                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">SYSTEM DEMO</h1>
-                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-pending">v2.4.0 // Live Environment</p>
+                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">SYSTEM ARCHITECTURE</h1>
+                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-pending">Modules: Vision // Audio // Reasoning</p>
                         </div>
                         <p className="text-text-secondary max-w-sm text-right hidden md:block text-sm">
-                            Observe real-time telemetry of the Juro reporting engine in action.
+                            Multimodal evidence ingestion pipeline with human-in-the-loop verification.
                         </p>
                     </div>
                 </motion.div>
@@ -72,85 +72,81 @@ export default function DemoPage() {
                     ></iframe>
                 </motion.div>
 
-                {/* Info Grid - "Sharp" Boxes */}
+                {/* Info Grid - Updated with Docs Content */}
                 <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-6">
 
-                    {/* Metric 1 */}
+                    {/* Visual Layer */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
-                            <Zap className="w-5 h-5 text-status-pending" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Velocity</h3>
+                            <Eye className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Visual Layer</h3>
                         </div>
-                        <p className="text-2xl font-bold text-white mb-2">90% Faster Input</p>
+                        <p className="text-sm font-bold text-white mb-2">YOLOv5x6 + SmolVLM2</p>
                         <p className="text-sm text-text-secondary leading-relaxed">
-                            By visualizing the voice-to-text pipeline, we demonstrate how Juro bypasses traditional keyboard entry, capturing 150+ words per minute with context-aware accuracy.
+                            Custom object-detection pipeline tracks hands, vehicles, and text (OCR) across frames. Features synthetic thermal contrast via OpenCV INFERNO mapping for low-light situational awareness.
                         </p>
                     </motion.div>
 
-                    {/* Metric 2 */}
+                    {/* Audio Layer */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
-                            <Shield className="w-5 h-5 text-status-pending" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Compliance</h3>
+                            <Activity className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Audio Core</h3>
                         </div>
-                        <p className="text-2xl font-bold text-white mb-2">Zero Error Rate</p>
+                        <p className="text-sm font-bold text-white mb-2">OpenAI Whisper Models</p>
                         <p className="text-sm text-text-secondary leading-relaxed">
-                            Real-time validation against state statutes prevents kickbacks. The system automatically flags missing fields or inconsistent narratives before submission.
+                            High-fidelity transcription aligned temporally with video footage. Allows officers to scrub video by navigating speech text, synchronizing radio and body-cam audio streams.
                         </p>
                     </motion.div>
 
-                    {/* Metric 3 */}
+                    {/* Reasoning Layer */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
                         <div className="flex items-center gap-3 mb-4">
-                            <Database className="w-5 h-5 text-status-pending" />
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Integration</h3>
+                            <Cpu className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Reasoning Engine</h3>
                         </div>
-                        <p className="text-2xl font-bold text-white mb-2">Instant Sync</p>
+                        <p className="text-sm font-bold text-white mb-2">Gemini 3 Pro</p>
                         <p className="text-sm text-text-secondary leading-relaxed">
-                            Every record is written directly to your department's Azure Government cloud instance. No local caching, no data loss risk, complete CJIS alignment.
+                            Constrained reasoning layer for querying incident records. Zero autonomous decision making—output is limited to summarization and navigation based strictly on present evidence.
                         </p>
                     </motion.div>
 
-                    {/* Wide Technical Box */}
+                    {/* Wide Technical Box - Security */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="md:col-span-2 bg-secondary/20 border border-border-neutral p-8 hover:border-text-secondary/50 transition-colors relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-4 opacity-10">
-                            <Cpu className="w-24 h-24" />
+                            <Shield className="w-24 h-24" />
                         </div>
                         <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
                             <CheckCircle className="w-4 h-4 text-status-pending" />
-                            <span>Technical Architecture</span>
+                            <span>Evidence Integrity & Security</span>
                         </h3>
                         <div className="grid grid-cols-2 gap-8">
                             <div>
-                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Frontend Core</h4>
-                                <p className="text-sm text-text-secondary">
-                                    Built on a high-performance React Native core for 60fps performance on standard issue MDTs and smartphones.
+                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Chain of Custody</h4>
+                                <p className="text-sm text-text-secondary mb-2">
+                                    Cryptographic hashing at upload creates a verifiable fingerprint. Raw footage is immutable—system outputs are stored as linked artifacts, never overwriting the source.
                                 </p>
                             </div>
                             <div>
-                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Security Layer</h4>
+                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Privacy Glare</h4>
                                 <p className="text-sm text-text-secondary">
-                                    AES-256 encryption at rest and TLS 1.3 in transit. FIPS 140-2 validated cryptography modules.
+                                    Redaction regions are tracked persistently. Data is restricted by default to agency-controlled environments. NO external model training on department data.
                                 </p>
                             </div>
                         </div>
                     </motion.div>
 
-                    {/* Quote/Status Box */}
+                    {/* Human in the Loop Box */}
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="bg-gradient-to-br from-secondary/40 to-primary border border-border-neutral p-6 flex flex-col justify-between">
                         <div>
-                            <h3 className="font-mono text-xs uppercase tracking-widest text-status-pending mb-4">Live Status</h3>
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-status-pending mb-4">Philosophy</h3>
                             <div className="flex items-center gap-2 mb-2">
-                                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                                <span className="text-sm font-bold text-white">System Operational</span>
+                                <span className="w-2 h-2 rounded-full bg-status-pending animate-pulse" />
+                                <span className="text-sm font-bold text-white">Human-in-the-Loop</span>
                             </div>
-                            <div className="text-xs text-text-meta">Last audit: 14 mins ago</div>
-                        </div>
-                        <div className="mt-8 pt-6 border-t border-border-neutral/30">
-                            <p className="text-sm italic text-text-secondary">
-                                "It helps us do the job we actually signed up for."
-                            </p>
-                            <div className="mt-2 text-xs font-bold text-text-primary">- Cmdr. J. Reynolds</div>
+                            <div className="text-sm text-text-secondary leading-relaxed">
+                                "JURO treats documentation as essential civil infrastructure. It organizes information already present; it does not make enforcement decisions."
+                            </div>
                         </div>
                     </motion.div>
                 </div>

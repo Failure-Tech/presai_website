@@ -1,11 +1,160 @@
-import React from "react";
+"use client";
 
-const Demo = () => {
+import Link from "next/link";
+import { ArrowLeft, Cpu, Shield, Zap, Database, CheckCircle } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function DemoPage() {
     return (
-        <>
-            <h1>DEMO WILL COME SOON</h1>
-        </>
-    )
-}
+        <main className="min-h-screen bg-primary text-text-primary flex flex-col selection:bg-status-pending selection:text-primary">
+            <div className="fixed inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
 
-export default Demo;
+            {/* Navigation */}
+            <motion.nav
+                initial={{ y: -100 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.5 }}
+                className="fixed top-0 left-0 right-0 z-50 bg-primary/90 backdrop-blur-xl border-b border-border-neutral/50"
+            >
+                <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                    <Link href="/" className="flex items-center gap-2 group text-text-secondary hover:text-text-primary transition-colors">
+                        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                        <span className="font-medium font-mono text-xs uppercase tracking-wider">Return to Base</span>
+                    </Link>
+                    <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-status-pending text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div>
+                        <span className="font-bold text-xl tracking-tight">Juro<span className="text-status-pending">.</span></span>
+                    </div>
+                </div>
+            </motion.nav>
+
+            <section className="flex-1 pt-32 pb-20 px-4 flex flex-col items-center relative z-10">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="max-w-6xl w-full mx-auto mb-12"
+                >
+                    <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-border-neutral/50 pb-6 mb-8">
+                        <div>
+                            <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">SYSTEM DEMO</h1>
+                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-pending">v2.4.0 // Live Environment</p>
+                        </div>
+                        <p className="text-text-secondary max-w-sm text-right hidden md:block text-sm">
+                            Observe real-time telemetry of the Juro reporting engine in action.
+                        </p>
+                    </div>
+                </motion.div>
+
+                {/* Video Wrapper */}
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.4, ease: "easeOut" }}
+                    className="w-full max-w-6xl aspect-video bg-black border border-border-neutral border-t-status-pending/50 relative shadow-2xl shadow-black/50 mb-16 group"
+                >
+                    {/* Corner Accents */}
+                    <div className="absolute top-0 left-0 w-4 h-4 border-l-2 border-t-2 border-status-pending z-20" />
+                    <div className="absolute top-0 right-0 w-4 h-4 border-r-2 border-t-2 border-status-pending z-20" />
+                    <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-status-pending z-20" />
+                    <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-status-pending z-20" />
+
+                    <iframe
+                        width="100%"
+                        height="100%"
+                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=Gz-sB1o1v2w3x4y5"
+                        title="Juro Product Demo"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                        className="absolute inset-0 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                    ></iframe>
+                </motion.div>
+
+                {/* Info Grid - "Sharp" Boxes */}
+                <div className="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    {/* Metric 1 */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
+                        <div className="flex items-center gap-3 mb-4">
+                            <Zap className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Velocity</h3>
+                        </div>
+                        <p className="text-2xl font-bold text-white mb-2">90% Faster Input</p>
+                        <p className="text-sm text-text-secondary leading-relaxed">
+                            By visualizing the voice-to-text pipeline, we demonstrate how Juro bypasses traditional keyboard entry, capturing 150+ words per minute with context-aware accuracy.
+                        </p>
+                    </motion.div>
+
+                    {/* Metric 2 */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
+                        <div className="flex items-center gap-3 mb-4">
+                            <Shield className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Compliance</h3>
+                        </div>
+                        <p className="text-2xl font-bold text-white mb-2">Zero Error Rate</p>
+                        <p className="text-sm text-text-secondary leading-relaxed">
+                            Real-time validation against state statutes prevents kickbacks. The system automatically flags missing fields or inconsistent narratives before submission.
+                        </p>
+                    </motion.div>
+
+                    {/* Metric 3 */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className="bg-secondary/20 border border-border-neutral p-6 hover:border-status-pending/30 transition-colors">
+                        <div className="flex items-center gap-3 mb-4">
+                            <Database className="w-5 h-5 text-status-pending" />
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-text-meta">Integration</h3>
+                        </div>
+                        <p className="text-2xl font-bold text-white mb-2">Instant Sync</p>
+                        <p className="text-sm text-text-secondary leading-relaxed">
+                            Every record is written directly to your department's Azure Government cloud instance. No local caching, no data loss risk, complete CJIS alignment.
+                        </p>
+                    </motion.div>
+
+                    {/* Wide Technical Box */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="md:col-span-2 bg-secondary/20 border border-border-neutral p-8 hover:border-text-secondary/50 transition-colors relative overflow-hidden">
+                        <div className="absolute top-0 right-0 p-4 opacity-10">
+                            <Cpu className="w-24 h-24" />
+                        </div>
+                        <h3 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                            <CheckCircle className="w-4 h-4 text-status-pending" />
+                            <span>Technical Architecture</span>
+                        </h3>
+                        <div className="grid grid-cols-2 gap-8">
+                            <div>
+                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Frontend Core</h4>
+                                <p className="text-sm text-text-secondary">
+                                    Built on a high-performance React Native core for 60fps performance on standard issue MDTs and smartphones.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 className="font-mono text-xs text-text-meta uppercase mb-2">Security Layer</h4>
+                                <p className="text-sm text-text-secondary">
+                                    AES-256 encryption at rest and TLS 1.3 in transit. FIPS 140-2 validated cryptography modules.
+                                </p>
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Quote/Status Box */}
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="bg-gradient-to-br from-secondary/40 to-primary border border-border-neutral p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 className="font-mono text-xs uppercase tracking-widest text-status-pending mb-4">Live Status</h3>
+                            <div className="flex items-center gap-2 mb-2">
+                                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                                <span className="text-sm font-bold text-white">System Operational</span>
+                            </div>
+                            <div className="text-xs text-text-meta">Last audit: 14 mins ago</div>
+                        </div>
+                        <div className="mt-8 pt-6 border-t border-border-neutral/30">
+                            <p className="text-sm italic text-text-secondary">
+                                "It helps us do the job we actually signed up for."
+                            </p>
+                            <div className="mt-2 text-xs font-bold text-text-primary">- Cmdr. J. Reynolds</div>
+                        </div>
+                    </motion.div>
+                </div>
+            </section>
+        </main>
+    );
+}

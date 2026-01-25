@@ -59,17 +59,19 @@ export default function DemoPage() {
                     <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-status-pending z-20" />
                     <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-status-pending z-20" />
 
-                    <iframe
+                    <video
                         width="100%"
                         height="100%"
-                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=Gz-sB1o1v2w3x4y5"
-                        title="Juro Product Demo"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
-                        className="absolute inset-0 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                    ></iframe>
+                        controls
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500"
+                    >
+                        <source src="/videos/demo-video.mp4" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
                 </motion.div>
 
                 {/* Info Grid - Updated with Docs Content */}

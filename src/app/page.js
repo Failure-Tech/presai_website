@@ -7,6 +7,7 @@ import { Copy, Check, ChevronDown, List, Clock, FileText, ArrowRight, Link as Li
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import { twMerge } from "tailwind-merge";
+import { useRouter } from "next/navigation";
 
 function cn(...inputs) {
   return twMerge(clsx(inputs));
@@ -56,6 +57,7 @@ function SectionHeader({ title, description, label, centered = true }) {
 // --- Main Page ---
 
 export default function Home() {
+  const router = useRouter();
   return (
     <main className="min-h-screen bg-primary text-text-primary selection:bg-status-pending selection:text-primary overflow-x-hidden">
       <div className="fixed inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
@@ -63,8 +65,15 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-primary/90 backdrop-blur-xl border-b border-border-neutral/50">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-status-pending text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div>
+          <div onClick={() => router.push("/")} className="flex items-center gap-2 hover:cursor-pointer">
+            {/* <div className="w-8 h-8 bg-status-pending text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div> */}
+            <Image 
+              src="/juro_logo.svg"
+              className="text-primary rounded-sm flex font-bold font-mono"
+              width={64}
+              height={64}
+              alt="LOGO"
+            />
             <span className="font-bold text-xl tracking-tight">Juro<span className="text-status-pending">.</span></span>
           </div>
           <div className="hidden md:flex items-center gap-8 text-xs font-mono font-medium uppercase tracking-wider text-text-secondary">
@@ -83,7 +92,7 @@ export default function Home() {
 
       {/* Landing Page */}
       <Section id="landing" className="pt-32 pb-12 flex flex-col items-center justify-center min-h-screen relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary via-transparent to-primary z-0 opacity-50" />
+        <div className="absolute inset-0 bg-linear-to-b from-primary via-transparent to-primary z-0 opacity-50" />
         <div className="container mx-auto px-4 z-10 relative text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -101,7 +110,7 @@ export default function Home() {
             className="text-5xl md:text-8xl font-bold tracking-tighter mb-8 text-white"
           >
             Hours on Reports.<br />
-            <span className="bg-gradient-to-r from-status-pending to-white bg-clip-text text-transparent">Seconds on Duty.</span>
+            <span className="bg-linear-to-r from-status-pending to-white bg-clip-text text-transparent">Seconds on Duty.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -145,7 +154,7 @@ export default function Home() {
             <ScrollLink to="about" smooth={true} duration={500}>
               <div className="flex flex-col items-center gap-4 cursor-pointer group opacity-60 hover:opacity-100 transition-opacity">
                 <span className="text-xs font-mono uppercase tracking-[0.3em] text-text-secondary group-hover:text-status-pending">Initialize</span>
-                <div className="h-12 w-[1px] bg-gradient-to-b from-text-secondary to-transparent" />
+                <div className="h-12 w-px bg-linear-to-b from-text-secondary to-transparent" />
               </div>
             </ScrollLink>
           </motion.div>
@@ -163,17 +172,17 @@ export default function Home() {
 
           <div className="grid md:grid-cols-2 gap-16 mb-24">
             <div className="space-y-6">
-              <div className="relative aspect-[4/3] border border-border-neutral/50 grayscale opacity-80 hover:opacity-100 transition-opacity">
+              <div className="relative aspect-4/3 border border-border-neutral/50 grayscale opacity-80 hover:opacity-100 transition-opacity">
                 <Image src="/problem-old.png" alt="Manual Reporting" fill className="object-cover" />
                 <div className="absolute bottom-4 left-4 px-3 py-1 bg-red-900/80 text-white text-xs font-mono uppercase">Loss: $25k/Officer/Yr</div>
               </div>
               <h3 className="text-2xl font-bold text-white">40% of Shift Time</h3>
               <p className="text-text-secondary leading-relaxed border-l border-border-neutral pl-6">
-                Officers spend 30–40% of their shift reviewing footage and drafting reports. That's field time allocated to documentation instead of active response.
+                Officers spend 30–40% of their shift reviewing footage and drafting reports. That is field time allocated to documentation instead of active response.
               </p>
             </div>
             <div className="space-y-6">
-              <div className="relative aspect-[4/3] border border-status-pending/30 shadow-lg shadow-status-pending/5">
+              <div className="relative aspect-4/3 border border-status-pending/30 shadow-lg shadow-status-pending/5">
                 <Image src="/problem-new.png" alt="Smart Reporting" fill className="object-cover" />
                 <div className="absolute bottom-4 left-4 px-3 py-1 bg-status-pending text-primary text-xs font-mono font-bold uppercase">Restored Capacity</div>
               </div>
@@ -197,7 +206,7 @@ export default function Home() {
               { feature: "Object Detection", old: "N/A", new: "YOLOv5x6 + Tracking" },
               { feature: "Chain of Custody", old: "High Risk", new: "Cryptographic Hash" },
             ].map((row, i) => (
-              <div key={i} className="grid grid-cols-3 p-6 border-b border-border-neutral/50 items-center hover:bg-white/[0.02] transition-colors group">
+              <div key={i} className="grid grid-cols-3 p-6 border-b border-border-neutral/50 items-center hover:bg-white/2 transition-colors group">
                 <div className="col-span-1 font-bold text-white group-hover:text-status-pending transition-colors">{row.feature}</div>
                 <div className="col-span-1 text-right pr-8 text-text-secondary font-mono text-sm">{row.old}</div>
                 <div className="col-span-1 text-right pr-8 font-bold text-white font-mono text-lg">{row.new}</div>
@@ -218,9 +227,9 @@ export default function Home() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { name: "Alex Chen", role: "CEO", bg: "AI Research", img: "/team-1.png", desc: "Leading the vision for smarter policing technology." },
-              { name: "Sarah Miller", role: "CTO", bg: "Cybersec", img: "/team-2.png", desc: "Building the secure infrastructure departments rely on." },
-              { name: "David Kim", role: "Product", bg: "Detective (Ret.)", img: "/team-3.png", desc: "Ensuring our tools solve actual problems for officers." },
+              { name: "Eric Lee", role: "Developer", bg: "Technology \& Ideation", img: "/team-1.png", desc: "Leading the vision for smarter policing technology." },
+              { name: "Arnav Maheshwari", role: "Business", bg: "Economics \& Marketing", img: "/team-2.png", desc: "Building the secure infrastructure departments rely on." },
+              { name: "Gautham Korrapati", role: "Developer", bg: "Technology \& Vision", img: "/team-3.png", desc: "Ensuring our tools solve actual problems for officers." },
             ].map((member, i) => (
               <div key={i} className="group relative bg-secondary/20 border border-border-neutral p-8 hover:border-status-pending/50 transition-all duration-300">
                 <div className="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-status-pending transition-colors" />
@@ -228,7 +237,7 @@ export default function Home() {
                   <Image src={member.img} alt={member.name} fill className="object-cover rounded-sm" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-1 group-hover:text-status-pending transition-colors">{member.name}</h3>
-                <div className="text-text-secondary text-xs uppercase tracking-widest mb-4 font-mono">{member.role} // {member.bg}</div>
+                <div className="text-text-secondary text-xs uppercase tracking-widest mb-4 font-mono">{member.role} {'//'} {member.bg}</div>
                 <p className="text-text-secondary text-sm leading-relaxed border-t border-border-neutral pt-4">{member.desc}</p>
               </div>
             ))}

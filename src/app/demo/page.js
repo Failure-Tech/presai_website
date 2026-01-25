@@ -1,10 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Cpu, Shield, Zap, Database, CheckCircle, Eye, Activity } from "lucide-react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export default function DemoPage() {
+    const router = useRouter();
     return (
         <main className="min-h-screen bg-primary text-text-primary flex flex-col selection:bg-status-pending selection:text-primary">
             <div className="fixed inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
@@ -21,8 +24,15 @@ export default function DemoPage() {
                         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                         <span className="font-medium font-mono text-xs uppercase tracking-wider">Return to Base</span>
                     </Link>
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-status-pending text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div>
+                    <div onClick={() => router.push("/")} className="flex items-center gap-2">
+                        {/* <div className="w-8 h-8 bg-status-pending text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div> */}
+                        <Image 
+                            src="/juro_logo.svg"
+                            className="text-primary rounded-sm flex font-bold font-mono"
+                            width={64}
+                            height={64}
+                            alt="LOGO"
+                        />
                         <span className="font-bold text-xl tracking-tight">Juro<span className="text-status-pending">.</span></span>
                     </div>
                 </div>
@@ -38,7 +48,7 @@ export default function DemoPage() {
                     <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-border-neutral/50 pb-6 mb-8">
                         <div>
                             <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">SYSTEM ARCHITECTURE</h1>
-                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-pending">Modules: Vision // Audio // Reasoning</p>
+                            <p className="font-mono text-sm uppercase tracking-widest text-status-pending">Modules: Vision // Audio // Reasoning</p>
                         </div>
                         <p className="text-text-secondary max-w-sm text-right hidden md:block text-sm">
                             Multimodal evidence ingestion pipeline with human-in-the-loop verification.
@@ -139,7 +149,7 @@ export default function DemoPage() {
                     </motion.div>
 
                     {/* Human in the Loop Box */}
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="bg-gradient-to-br from-secondary/40 to-primary border border-border-neutral p-6 flex flex-col justify-between">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 }} className="bg-linear-to-br from-secondary/40 to-primary border border-border-neutral p-6 flex flex-col justify-between">
                         <div>
                             <h3 className="font-mono text-xs uppercase tracking-widest text-status-pending mb-4">Philosophy</h3>
                             <div className="flex items-center gap-2 mb-2">
@@ -147,7 +157,7 @@ export default function DemoPage() {
                                 <span className="text-sm font-bold text-white">Human-in-the-Loop</span>
                             </div>
                             <div className="text-sm text-text-secondary leading-relaxed">
-                                "JURO treats documentation as essential civil infrastructure. It organizes information already present; it does not make enforcement decisions."
+                                &quot;JURO treats documentation as essential civil infrastructure. It organizes information already present; it does not make enforcement decisions.&quot;
                             </div>
                         </div>
                     </motion.div>

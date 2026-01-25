@@ -3,8 +3,11 @@
 import Link from "next/link";
 import { ArrowLeft, Target, Award, Users, Globe, Lock, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function NarrativePage() {
+    const router = useRouter();
     return (
         <main className="min-h-screen bg-primary text-text-primary flex flex-col selection:bg-status-draft selection:text-primary">
             <div className="fixed inset-0 bg-[url('/grid.svg')] opacity-[0.03] pointer-events-none" />
@@ -21,8 +24,15 @@ export default function NarrativePage() {
                         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                         <span className="font-medium font-mono text-xs uppercase tracking-wider">Return to Base</span>
                     </Link>
-                    <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-status-draft text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div>
+                    <div onClick={() => router.push("/")} className="flex items-center gap-2">
+                        {/* <div className="w-8 h-8 bg-status-draft text-primary rounded-sm flex items-center justify-center font-bold font-mono">J</div> */}
+                        <Image 
+                            src="/juro_logo.svg"
+                            className="text-primary rounded-sm flex font-bold font-mono"
+                            width={64}
+                            height={64}
+                            alt="LOGO"
+                        />
                         <span className="font-bold text-xl tracking-tight">Juro<span className="text-status-draft">.</span></span>
                     </div>
                 </div>
@@ -38,7 +48,7 @@ export default function NarrativePage() {
                     <div className="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-border-neutral/50 pb-6 mb-8">
                         <div>
                             <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-2">THE NARRATIVE</h1>
-                            <p className="text-text-secondary font-mono text-sm uppercase tracking-widest text-status-draft">Problem // Solution // Ethics</p>
+                            <p className="font-mono text-sm uppercase tracking-widest text-text-secondary">Problem // Solution // Ethics</p>
                         </div>
                         <div className="hidden md:flex gap-4">
                             <span className="px-3 py-1 border border-border-neutral text-xs font-mono text-text-secondary uppercase">240M+ Incidents/Yr</span>
@@ -129,7 +139,7 @@ export default function NarrativePage() {
                     </motion.div>
 
                     {/* Full Width - Why Juro */}
-                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="md:col-span-4 bg-gradient-to-r from-primary to-secondary border border-border-neutral p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-text-secondary transition-colors">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }} className="md:col-span-4 bg-linear-to-r from-primary to-secondary border border-border-neutral p-6 flex flex-col md:flex-row items-center justify-between gap-6 hover:border-text-secondary transition-colors">
                         <div className="flex items-center gap-4">
                             <div className="w-12 h-12 bg-status-draft/10 rounded-full flex items-center justify-center border border-status-draft/20">
                                 <Globe className="w-6 h-6 text-status-draft" />

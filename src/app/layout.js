@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Juro",
-  description: "Ultimate Reporting Application",
+  description: "Uniform Incident Reporting",
 };
 
 export default function RootLayout({ children }) {

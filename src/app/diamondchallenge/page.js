@@ -69,17 +69,18 @@ const DiamondChallenge = () => {
                     <div className="absolute bottom-0 left-0 w-4 h-4 border-l-2 border-b-2 border-status-draft z-20" />
                     <div className="absolute bottom-0 right-0 w-4 h-4 border-r-2 border-b-2 border-status-draft z-20" />
 
-                    {/* <iframe
+                    <iframe
                         width="100%"
                         height="100%"
-                        src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=Gz-sB1o1v2w3x4y5"
+                        // src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=Gz-sB1o1v2w3x4y5"
+                        src="https://www.youtube.com/embed/EstVeVYqP6g"
                         title="Juro Narrative"
                         frameBorder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerPolicy="strict-origin-when-cross-origin"
                         allowFullScreen
                         className="absolute inset-0 opacity-90 group-hover:opacity-100 transition-opacity duration-500"
-                    ></iframe> */}
+                    ></iframe>
                 </motion.div>
 
                 {/* Info Grid - Updated with Docs Content */}

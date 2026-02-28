@@ -39,3 +39,5 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/public/videos/diamond_challenge_fake_vid_placeholder.mp4
